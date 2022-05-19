@@ -26,6 +26,20 @@ end
 return status
 ```
 
+It is also useful to add `autocmd` to update statusline:
+```lua
+vim.api.nvim_create_autocmd("User", {
+	pattern = "DevcontainerBuildProgress",
+	callback = function()
+		vim.cmd("redrawstatus")
+	end,
+})
+```
+Or in vimscript:
+```vim
+autocmd User DevcontainerBuildProgress redrawstatus
+```
+
 ## Full screen terminal when attaching
 
 Please note that this is pretty buggy and will not be needed when [#30](https://github.com/esensar/nvim-dev-container/issues/30) gets merged.
