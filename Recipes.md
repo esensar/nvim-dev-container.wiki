@@ -25,3 +25,48 @@ if build_status_last and build_status_last.running then
 end
 return status
 ```
+
+## Full screen terminal when attaching
+
+Please note that this is pretty buggy and will not be needed when [#30](https://github.com/esensar/nvim-dev-container/issues/30) gets merged.
+
+```lua
+require("devcontainer").setup {
+...
+    terminal_handler = function(command)
+	local laststatus = vim.o.laststatus
+	vim.cmd("tabnew")
+	local bufnr = vim.api.nvim_get_current_buf()
+	vim.o.laststatus = 0
+	local au_id = vim.api.nvim_create_augroup("devcontainer.docker.terminal", {})
+	vim.api.nvim_create_autocmd("BufEnter", {
+		buffer = bufnr,
+		group = au_id,
+		callback = function()
+			vim.o.laststatus = 0
+                        vim.cmd("set lines+=1")
+		end,
+	})
+	vim.api.nvim_create_autocmd("BufLeave", {
+		buffer = bufnr,
+		group = au_id,
+		callback = function()
+			vim.o.laststatus = laststatus
+                        vim.cmd("set lines-=1")
+		end,
+	})
+	vim.api.nvim_create_autocmd("BufDelete", {
+		buffer = bufnr,
+		group = au_id,
+		callback = function()
+			vim.o.laststatus = laststatus
+                        vim.cmd("set lines-=1")
+			vim.api.nvim_del_augroup_by_id(au_id)
+		end,
+	})
+	vim.fn.termopen(command)
+
+    end
+...
+}
+```
