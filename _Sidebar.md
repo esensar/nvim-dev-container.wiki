@@ -1,2 +1,2 @@
-- [Recipes](recipes)
+- [Recipes](Recipes)
 - [Sharing neovim configuration with the host](neovim-config-mount)
