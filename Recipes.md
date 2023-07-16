@@ -31,7 +31,7 @@ autocmd User DevcontainerBuildProgress redrawstatus
 
 ## Full screen terminal when attaching
 
-Please note that this is pretty buggy and will not be needed when [#30](https://github.com/esensar/nvim-dev-container/issues/30) gets merged.
+Please note that this is pretty buggy and will not be needed when [#30](https://codeberg.org/esensar/nvim-dev-container/issues/30) gets merged.
 
 ```lua
 require("devcontainer").setup {
