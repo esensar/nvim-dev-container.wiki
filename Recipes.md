@@ -76,4 +76,4 @@ require("devcontainer").setup {
 
 ## Custom commands
 
-Check out [Custom commands](custom-commands) page.
+Check out [Useful custom commands](useful-custom-commands) page.
