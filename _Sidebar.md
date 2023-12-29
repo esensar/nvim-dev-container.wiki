@@ -1,3 +1,3 @@
 - [Recipes](Recipes)
 - [Sharing neovim configuration with the host](neovim-config-mount)
-- [Useful custom commands](useful-custom-commands)
+- [Useful custom commands](Useful-custom-commands)
